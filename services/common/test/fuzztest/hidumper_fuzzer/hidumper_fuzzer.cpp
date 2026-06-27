@@ -26,19 +26,28 @@ namespace DistributedHardware {
 namespace {
 constexpr size_t MAX_STRING_SIZE = 128;
 
+enum ArgsType : uint8_t {
+    ARG_TYPE_EMPTY,
+    ARG_TYPE_HELP,
+    ARG_TYPE_STOP_DUMP,
+    ARG_TYPE_SINGLE_RANDOM,
+    ARG_TYPE_DOUBLE_RANDOM,
+};
+
 std::vector<std::string> BuildArgs(FuzzedDataProvider &dataProvider)
 {
     std::vector<std::string> args;
-    switch (dataProvider.ConsumeIntegralInRange<uint8_t>(0, 4)) {
-        case 0:
+    uint8_t argType = dataProvider.ConsumeIntegralInRange<uint8_t>(ARG_TYPE_EMPTY, ARG_TYPE_DOUBLE_RANDOM);
+    switch (argType) {
+        case ARG_TYPE_EMPTY:
             break;
-        case 1:
+        case ARG_TYPE_HELP:
             args.push_back("-h");
             break;
-        case 2:
+        case ARG_TYPE_STOP_DUMP:
             args.push_back("--stopdump");
             break;
-        case 3:
+        case ARG_TYPE_SINGLE_RANDOM:
             args.push_back(dataProvider.ConsumeRandomLengthString(MAX_STRING_SIZE));
             break;
         default:
