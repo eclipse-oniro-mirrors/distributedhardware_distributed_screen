@@ -19,7 +19,6 @@
 #include "avcodec_common.h"
 #include "avcodec_errors.h"
 #include "dscreen_constants.h"
-#include "dscreen_constants.h"
 #include "dscreen_errcode.h"
 #include "fuzzer/FuzzedDataProvider.h"
 #include "iimage_source_processor_listener.h"

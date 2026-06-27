@@ -35,6 +35,7 @@ ohos_fuzztest("ImageSinkProcessorFuzzTest") {
     "${services_path}/common/utils/include",
     "${services_path}/screentransport/screensinkprocessor/decoder/include",
     "${services_path}/screentransport/screensinkprocessor/include",
+    "${services_path}/screentransport/screensourceprocessor/include",
   ]
 
   deps = [ "${services_path}/screentransport/screensinktrans:distributed_screen_sinktrans" ]

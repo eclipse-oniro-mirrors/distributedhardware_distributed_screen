@@ -18,7 +18,9 @@
 #include "onoutputbufferavailable_fuzzer.h"
 #include "avcodec_common.h"
 #include "fuzzer/FuzzedDataProvider.h"
+#include "iimage_source_processor_listener.h"
 #include "image_encoder_callback.h"
+#include "image_source_encoder.h"
 #include "meta/format.h"
 #include "screen_source_trans.h"
 
