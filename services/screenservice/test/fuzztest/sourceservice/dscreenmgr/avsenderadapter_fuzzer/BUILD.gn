@@ -39,6 +39,7 @@ ohos_fuzztest("AVSenderAdapterFuzzTest") {
   deps = [ "${services_path}/screenservice/sourceservice:distributed_screen_source" ]
 
   external_deps = [
+    "cJSON:cjson",
     "c_utils:utils",
     "distributed_hardware_fwk:distributed_av_sender",
     "distributed_hardware_fwk:distributedhardwareutils",
