@@ -16,6 +16,7 @@ group("fuzztest") {
 
   deps = [
     "dscreen_sink_handler/handlerinitsink_fuzzer:fuzztest",
+    "dscreen_sink_load_callback/sinkloadcallback_fuzzer:fuzztest",
     "dscreen_sink_handler/handleronremotesinksvrdied_fuzzer:fuzztest",
     "dscreen_sink_handler/handlersubscribelocalhardware_fuzzer:fuzztest",
     "dscreen_sink_handler/handlerunsubscribelocalhardware_fuzzer:fuzztest",
@@ -29,6 +30,7 @@ group("fuzztest") {
     "dscreen_source_callback/dscreensourcecallbackstub_fuzzer:fuzztest",
     "dscreen_source_handler/handlerconfigdistributedhardware_fuzzer:fuzztest",
     "dscreen_source_handler/handlerinitsource_fuzzer:fuzztest",
+    "dscreen_source_load_callback/sourceloadcallback_fuzzer:fuzztest",
     "dscreen_source_handler/handleronremotesourcesvrdied_fuzzer:fuzztest",
     "dscreen_source_handler/handlerregisterdistributedhardware_fuzzer:fuzztest",
     "dscreen_source_handler/handlerunregisterdistributedhardware_fuzzer:fuzztest",
