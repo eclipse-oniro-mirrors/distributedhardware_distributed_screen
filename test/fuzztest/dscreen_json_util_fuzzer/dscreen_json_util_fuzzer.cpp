@@ -25,6 +25,62 @@
 
 namespace OHOS {
 namespace DistributedHardware {
+static void CallIsFunctions(const nlohmann::json &obj, const std::string &key)
+{
+    IsString(obj, key);
+    IsInt32(obj, key);
+    IsUInt32(obj, key);
+    IsUInt8(obj, key);
+    IsInt64(obj, key);
+    IsUInt64(obj, key);
+    IsFloat(obj, key);
+    IsArray(obj, key);
+    IsBool(obj, key);
+}
+
+static void BuildTypedJson(FuzzedDataProvider &dataProvider, nlohmann::json &obj)
+{
+    obj["strVal"] = dataProvider.ConsumeRandomLengthString();
+    obj["intVal"] = dataProvider.ConsumeIntegral<int32_t>();
+    obj["uintVal"] = dataProvider.ConsumeIntegral<uint32_t>();
+    obj["floatVal"] = dataProvider.ConsumeFloatingPoint<double>();
+    obj["arrVal"] = nlohmann::json::array({1, 2, 3});
+    obj["boolVal"] = dataProvider.ConsumeBool();
+}
+
+static void TestTypedBranches(nlohmann::json &obj)
+{
+    // valid-type keys → true branch
+    CallIsFunctions(obj, "strVal");
+    CallIsFunctions(obj, "intVal");
+    CallIsFunctions(obj, "uintVal");
+    CallIsFunctions(obj, "floatVal");
+    CallIsFunctions(obj, "arrVal");
+    CallIsFunctions(obj, "boolVal");
+
+    // missing key → false branch
+    CallIsFunctions(obj, "nonexistent");
+}
+
+static void TestFuzzedJson(const uint8_t *data, size_t size)
+{
+    FuzzedDataProvider fdp(data, size);
+    size_t remaining = fdp.remaining_bytes();
+    if (remaining == 0) {
+        return;
+    }
+
+    std::string rawJson(fdp.ConsumeRandomLengthString());
+    nlohmann::json fuzzObj = nlohmann::json::parse(rawJson, nullptr, false);
+    if (fuzzObj.is_discarded() || !fuzzObj.is_object()) {
+        return;
+    }
+
+    for (auto it = fuzzObj.begin(); it != fuzzObj.end(); ++it) {
+        CallIsFunctions(fuzzObj, it.key());
+    }
+}
+
 void DscreenJsonUtilFuzzTest(const uint8_t *data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
@@ -32,80 +88,10 @@ void DscreenJsonUtilFuzzTest(const uint8_t *data, size_t size)
     }
 
     FuzzedDataProvider dataProvider(data, size);
-
-    // Build a JSON object with known typed values
     nlohmann::json obj;
-    std::string strKey = "strVal";
-    std::string intKey = "intVal";
-    std::string uintKey = "uintVal";
-    std::string floatKey = "floatVal";
-    std::string arrKey = "arrVal";
-    std::string boolKey = "boolVal";
-    std::string missingKey = "nonexistent";
-
-    obj[strKey] = dataProvider.ConsumeRandomLengthString();
-    obj[intKey] = dataProvider.ConsumeIntegral<int32_t>();
-    obj[uintKey] = dataProvider.ConsumeIntegral<uint32_t>();
-    obj[floatKey] = dataProvider.ConsumeFloatingPoint<double>();
-    obj[arrKey] = nlohmann::json::array({1, 2, 3});
-    obj[boolKey] = dataProvider.ConsumeBool();
-
-    // Each IsXxx: correct key (true), wrong-type key (false), missing key (false)
-    IsString(obj, strKey);
-    IsString(obj, intKey);
-    IsString(obj, missingKey);
-
-    IsInt32(obj, intKey);
-    IsInt32(obj, strKey);
-    IsInt32(obj, missingKey);
-
-    IsUInt32(obj, uintKey);
-    IsUInt32(obj, intKey);
-    IsUInt32(obj, missingKey);
-
-    IsUInt8(obj, uintKey);
-    IsUInt8(obj, intKey);
-    IsUInt8(obj, missingKey);
-
-    IsInt64(obj, intKey);
-    IsInt64(obj, strKey);
-    IsInt64(obj, missingKey);
-
-    IsUInt64(obj, uintKey);
-    IsUInt64(obj, intKey);
-    IsUInt64(obj, missingKey);
-
-    IsFloat(obj, floatKey);
-    IsFloat(obj, intKey);
-    IsFloat(obj, missingKey);
-
-    IsArray(obj, arrKey);
-    IsArray(obj, strKey);
-    IsArray(obj, missingKey);
-
-    IsBool(obj, boolKey);
-    IsBool(obj, strKey);
-    IsBool(obj, missingKey);
-
-    // Fuzzed JSON — hit arbitrary paths
-    size_t remaining = dataProvider.remaining_bytes();
-    if (remaining > 0) {
-        std::string rawJson(dataProvider.ConsumeRandomLengthString());
-        nlohmann::json fuzzObj = nlohmann::json::parse(rawJson, nullptr, false);
-        if (!fuzzObj.is_discarded() && fuzzObj.is_object()) {
-            for (auto it = fuzzObj.begin(); it != fuzzObj.end(); ++it) {
-                IsString(fuzzObj, it.key());
-                IsInt32(fuzzObj, it.key());
-                IsUInt32(fuzzObj, it.key());
-                IsUInt8(fuzzObj, it.key());
-                IsInt64(fuzzObj, it.key());
-                IsUInt64(fuzzObj, it.key());
-                IsFloat(fuzzObj, it.key());
-                IsArray(fuzzObj, it.key());
-                IsBool(fuzzObj, it.key());
-            }
-        }
-    }
+    BuildTypedJson(dataProvider, obj);
+    TestTypedBranches(obj);
+    TestFuzzedJson(data, size);
 }
 } // namespace DistributedHardware
 } // namespace OHOS
