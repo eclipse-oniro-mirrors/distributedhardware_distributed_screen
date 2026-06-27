@@ -16,9 +16,11 @@
 #ifndef OHOS_SCREEN_DECISION_CENTER_H
 #define OHOS_SCREEN_DECISION_CENTER_H
 
+#include <memory>
 #include <time.h>
+#include <vector>
 
-#include "image_source_processor.h"
+#include "iimage_source_processor.h"
 #include "jpeg_image_processor.h"
 #include "surface_type.h"
 #include "video_param.h"

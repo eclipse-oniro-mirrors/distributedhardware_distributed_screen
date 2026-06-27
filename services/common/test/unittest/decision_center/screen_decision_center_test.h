@@ -17,6 +17,7 @@
 #define SCREEN_DECISION_CENTER_TEST_H
 
 #include <gtest/gtest.h>
+#include "image_source_processor.h"
 #include "screen_decision_center.h"
 #include "video_param.h"
 namespace OHOS {
