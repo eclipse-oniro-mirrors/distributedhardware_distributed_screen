@@ -118,7 +118,8 @@
         "//foundation/distributedhardware/distributed_screen/test/fuzztest/image_decoder_callback_fuzzer:fuzztest",
         "//foundation/distributedhardware/distributed_screen/test/fuzztest/dscreen_hidumper_fuzzer:fuzztest",
         "//foundation/distributedhardware/distributed_screen/test/fuzztest/dscreen_source_service_fuzzer:fuzztest",
-        "//foundation/distributedhardware/distributed_screen/test/fuzztest/screen_decision_center_fuzzer:fuzztest"
+        "//foundation/distributedhardware/distributed_screen/test/fuzztest/screen_decision_center_fuzzer:fuzztest",
+        "//foundation/distributedhardware/distributed_screen/test/fuzztest/dscreen_json_util_fuzzer:fuzztest"
       ]
     }
   }
