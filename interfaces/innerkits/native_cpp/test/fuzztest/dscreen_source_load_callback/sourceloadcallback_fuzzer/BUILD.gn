@@ -50,6 +50,7 @@ ohos_fuzztest("SourceLoadCallbackFuzzTest") {
     "distributed_hardware_fwk:distributedhardwareutils",
     "hilog:libhilog",
     "ipc:ipc_core",
+    "samgr:samgr_proxy",
   ]
 }
 
