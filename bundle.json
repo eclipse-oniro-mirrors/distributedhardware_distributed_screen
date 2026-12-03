@@ -105,7 +105,15 @@
                 "//foundation/distributedhardware/distributed_screen/test/fuzztest/screendecisioncenter_fuzzer:fuzztest",
                 "//foundation/distributedhardware/distributed_screen/test/fuzztest/screenhandlerstate_fuzzer:fuzztest",
                 "//foundation/distributedhardware/distributed_screen/test/fuzztest/softbuspermission_fuzzer:fuzztest",
-                "//foundation/distributedhardware/distributed_screen/test/fuzztest/videoparam_fuzzer:fuzztest"
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/videoparam_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/video_param_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/data_buffer_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/dscreen_maprelation_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/image_decoder_callback_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/dscreen_hidumper_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/dscreen_source_service_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/screen_decision_center_fuzzer:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/test/fuzztest/dscreen_json_util_fuzzer:fuzztest"
             ]
         }
     }
