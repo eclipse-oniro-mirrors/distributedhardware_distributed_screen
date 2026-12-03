@@ -36,21 +36,29 @@ void ScreenClientFuzzTest(const uint8_t *data, size_t size)
     int32_t windowId = dataProvider.ConsumeIntegral<int32_t>();
     int32_t startX = dataProvider.ConsumeIntegral<int32_t>();
     int32_t startY = dataProvider.ConsumeIntegral<int32_t>();
-    std::shared_ptr<WindowProperty> windowProperty = nullptr;
+    auto windowProperty = std::make_shared<WindowProperty>();
+    windowProperty->type = dataProvider.ConsumeIntegral<int32_t>();
+    windowProperty->displayId = dataProvider.ConsumeIntegral<uint64_t>();
+    windowProperty->startX = startX;
+    windowProperty->startY = startY;
+    windowProperty->width = dataProvider.ConsumeIntegral<uint32_t>();
+    windowProperty->height = dataProvider.ConsumeIntegral<uint32_t>();
 
-    (void)ScreenClient::GetInstance().AddWindow(windowProperty);
-    (void)ScreenClient::GetInstance().ShowWindow(windowId);
-    (void)ScreenClient::GetInstance().HideWindow(windowId);
-    (void)ScreenClient::GetInstance().MoveWindow(windowId, startX, startY);
-    (void)ScreenClient::GetInstance().GetSurface(windowId);
-    (void)ScreenClient::GetInstance().RemoveWindow(windowId);
+    int32_t addWindowRet = ScreenClient::GetInstance().AddWindow(windowProperty);
+    int32_t validWindowId = (addWindowRet > 0) ? addWindowRet : windowId;
+    (void)ScreenClient::GetInstance().ShowWindow(validWindowId);
+    (void)ScreenClient::GetInstance().HideWindow(validWindowId);
+    (void)ScreenClient::GetInstance().MoveWindow(validWindowId, startX, startY);
+    (void)ScreenClient::GetInstance().GetSurface(validWindowId);
+    (void)ScreenClient::GetInstance().RemoveWindow(validWindowId);
     (void)ScreenClient::GetInstance().DestroyAllWindow();
 
-    (void)ScreenClientWindowAdapter::GetInstance().CreateWindow(windowProperty, windowId);
-    (void)ScreenClientWindowAdapter::GetInstance().ShowWindow(windowId);
-    (void)ScreenClientWindowAdapter::GetInstance().HideWindow(windowId);
-    (void)ScreenClientWindowAdapter::GetInstance().MoveWindow(windowId, startX, startY);
-    (void)ScreenClientWindowAdapter::GetInstance().RemoveWindow(windowId);
+    sptr<Surface> surface = ScreenClientWindowAdapter::GetInstance().CreateWindow(windowProperty, windowId);
+    validWindowId = (surface != nullptr) ? windowId : validWindowId;
+    (void)ScreenClientWindowAdapter::GetInstance().ShowWindow(validWindowId);
+    (void)ScreenClientWindowAdapter::GetInstance().HideWindow(validWindowId);
+    (void)ScreenClientWindowAdapter::GetInstance().MoveWindow(validWindowId, startX, startY);
+    (void)ScreenClientWindowAdapter::GetInstance().RemoveWindow(validWindowId);
     (void)ScreenClientWindowAdapter::GetInstance().DestroyAllWindow();
 
     ScreenClientInputEventListener listener;
