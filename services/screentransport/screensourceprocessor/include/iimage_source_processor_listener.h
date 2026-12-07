@@ -29,5 +29,5 @@ public:
     virtual void OnDamageProcessDone(sptr<SurfaceBuffer> &surfaceBuffer, const std::vector<OHOS::Rect> &damages) = 0;
 };
 } // namespace DistributedHardware
-} // namsspace OHOS
+} // namespace OHOS
 #endif

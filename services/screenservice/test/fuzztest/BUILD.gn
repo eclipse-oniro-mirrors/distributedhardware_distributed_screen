@@ -16,6 +16,8 @@ group("fuzztest") {
 
   deps = [
     "sinkservice/dscreenservice/dscreensinkstub_fuzzer:fuzztest",
+    "sinkservice/screenregionmgr/avreceiveradapter_fuzzer:fuzztest",
+    "sourceservice/dscreenmgr/avsenderadapter_fuzzer:fuzztest",
     "sourceservice/dscreenmgr/dscreenmanager_fuzzer:fuzztest",
     "sourceservice/dscreenservice/dscreensourcecallbackproxy_fuzzer:fuzztest",
     "sourceservice/dscreenservice/dscreensourceservice_fuzzer:fuzztest",

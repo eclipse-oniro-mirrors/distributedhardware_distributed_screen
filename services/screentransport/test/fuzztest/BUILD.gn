@@ -15,6 +15,12 @@ group("fuzztest") {
   testonly = true
 
   deps = [
+    "screensinktrans/sinktrans_fuzzer:fuzztest",
+    "screensinkprocessor/decodercallback_fuzzer:fuzztest",
+    "screensinkprocessor/sinkprocessor_fuzzer:fuzztest",
+    "screensourcetrans/sourcetrans_fuzzer:fuzztest",
+    "screensourceprocessor/sourceprocessor_fuzzer:fuzztest",
+    "screendatachannel/screendatachannel_fuzzer:fuzztest",
     "screensourceprocessor/onerror_fuzzer:fuzztest",
     "screensourceprocessor/oninputbufferavailable_fuzzer:fuzztest",
     "screensourceprocessor/onoutputbufferavailable_fuzzer:fuzztest",

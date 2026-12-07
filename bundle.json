@@ -91,6 +91,8 @@
             "test": [
                 "//foundation/distributedhardware/distributed_screen/services/screendemo:distributedScreenTest",
                 "//foundation/distributedhardware/distributed_screen/services/screentransport/test/fuzztest:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/services/common/test/fuzztest:fuzztest",
+                "//foundation/distributedhardware/distributed_screen/services/screenclient/test/fuzztest:fuzztest",
                 "//foundation/distributedhardware/distributed_screen/screenhandler/test/fuzztest:fuzztest",
                 "//foundation/distributedhardware/distributed_screen/services/softbusadapter/test/fuzztest:fuzztest",
                 "//foundation/distributedhardware/distributed_screen/interfaces/innerkits/native_cpp/test/fuzztest:fuzztest",
